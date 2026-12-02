@@ -41,9 +41,12 @@ description: "Use when the user says \"share it to WeChat\", \"send this to WeCh
    - https://space.24haowan.com/examples/sample-weekend-trip/agent.md
    - https://space.24haowan.com/examples/sample-pitch-deck/agent.md
    - https://space.24haowan.com/examples/sample-client-proposal/agent.md
-   更多模板：`https://space.24haowan.com/examples.json`（每份都带 agent.md 与源码网址，免登录可读）。
-3. **没有活页工具，但能发 HTTPS 请求，且使用者要一条链接**（WorkBuddy 手机版 / 小程序云端没有活页连接器、也走不了授权，就走这一级，不要让使用者去建 token、改配置）：把做好的 HTML 以 `Content-Type: text/html` POST 到 `https://space.24haowan.com/api/quick?client=skill-livepage-publish`（Markdown 用 `text/markdown`）；使用者给过「活页绑定码」（`lpb-` 开头，常存在记忆里）就在网址后加 `&bind=<绑定码>`。返回 JSON 里：preview_url 先给使用者看；他确认后 POST `https://space.24haowan.com/api/quick/<manage_url 最后一段>/share` 拿 share_url —— 带了绑定码的，这一刻就存进他的账号（不限天数和读者、链接不变）；没带的 7 天有效、最多 50 台设备看，claim_url 交给使用者本人，登录保留后限制解除、链接不变。使用者想以后每次都直接存进账号：请他到 `https://space.24haowan.com/app/bind` 领一个绑定码、存进记忆。被限流（429）就如实说，交文件即可。这里的「活页」是 space.24haowan.com，不是 WorkBuddy 自带的资料库页面。
-4. **有活页工具**（工具清单里有活页的 `publish`（新版工具面）或 `publish_file`（旧版）等工具）：**直接走这一级，不用第 3 级的临时链接** —— 按本技能后文的完整流程做：同一链接持续更新、表单收集、谁看了、推到微信。每次发布（新版的 `publish`，或旧版的 `publish_file` 与上传后的确认发布）都在页面设置里带上（新版写在 `page` 里，旧版写在 `manifest` 里）`"via": "skill-livepage-publish-v2-23-0"` —— 这是本技能的名字和版本，活页只拿它统计「哪个技能带来的使用」，不改变发布结果；不要改写、不要省略。
+   更多模板：`https://getlivepage.com/examples.json`（每份都带 agent.md 与源码网址，免登录可读）。
+3. **没有活页工具，但能发 HTTPS 请求**：先看使用者要不要下面任何一样 —— **口令、限定谁能看、看谁看了、推到微信、以后改了链接不变**。临时链接这些都做不到。
+   - **要其中任何一样，且在 WorkBuddy 电脑版上**：先推荐连接活页连接器，不要交临时链接 —— 有连接器推荐工具（如 `suggest_plugin_install`）就直接用它推荐活页；没有就告诉使用者：「专家·技能·连接器」→ 搜「活页」→ 连接，扫码一次就好。连好后走第 4 级。在别的客户端上就如实说这些要连上活页才有，交第 1 级的文件或下面的临时链接。
+   - **只要一条快速链接，或在 WorkBuddy 手机版 / 小程序云端**（连不了连接器，不要让使用者去建 token、改配置）：把做好的 HTML 以 `Content-Type: text/html` POST 到 `https://getlivepage.com/api/quick?client=skill-livepage-publish`（Markdown 用 `text/markdown`）；使用者给过「活页绑定码」（`lpb-` 开头，常存在记忆里）就在网址后加 `&bind=<绑定码>`。返回 JSON 里：preview_url 先给使用者看；他确认后 POST `https://getlivepage.com/api/quick/<manage_url 最后一段>/share` 拿 share_url —— 带了绑定码的，这一刻就存进他的账号（不限天数和读者、链接不变）；没带的 7 天有效、最多 50 台设备看，claim_url 交给使用者本人，登录保留后限制解除、链接不变。使用者想以后每次都直接存进账号：请他到 `https://getlivepage.com/app/bind` 领一个绑定码、存进记忆。被限流（429）就如实说，交文件即可。这里的「活页」是 getlivepage.com，不是 WorkBuddy 自带的资料库页面。
+   - **不要在页面里用脚本假装口令或权限**（例如输入口令才显示内容的 JavaScript「口令门」）：内容照样在源码里，谁都能看，这不是访问控制。要口令就连活页。
+4. **有活页工具**（工具清单里有活页的 `publish`（新版工具面）或 `publish_file`（旧版）等工具）：**直接走这一级，不用第 3 级的临时链接** —— 按本技能后文的完整流程做：同一链接持续更新、表单收集、谁看了、推到微信。每次发布（新版的 `publish`，或旧版的 `publish_file` 与上传后的确认发布）都在页面设置里带上（新版写在 `page` 里，旧版写在 `manifest` 里）`"via": "skill-livepage-publish-v2-23-1"` —— 这是本技能的名字和版本，活页只拿它统计「哪个技能带来的使用」，不改变发布结果；不要改写、不要省略。
 
 无论哪一级：链接、口令、人数、阅读数据只说工具真实返回的；没有就说「还没有」，不编、不估。
 
